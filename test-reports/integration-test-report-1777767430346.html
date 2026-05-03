@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaCalc 集成测试报告</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+               background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; 
+                     padding: 2rem; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        h1 { color: #1f2937; margin-bottom: 0.5rem; font-size: 2rem; }
+        .subtitle { color: #6b7280; margin-bottom: 2rem; font-size: 1rem; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+                 gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: #f3f4f6; padding: 1.5rem; border-radius: 12px; text-align: center; }
+        .stat-card.passed { background: #d1fae5; }
+        .stat-card.failed { background: #fee2e2; }
+        .stat-value { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .stat-label { color: #6b7280; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .passed .stat-value { color: #059669; }
+        .failed .stat-value { color: #dc2626; }
+        .total .stat-value { color: #1f2937; }
+        .rate .stat-value { color: #667eea; }
+        h2 { color: #1f2937; margin: 2rem 0 1rem; font-size: 1.5rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; }
+        .test-result { background: #f9fafb; border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; 
+                       border-left: 4px solid #e5e7eb; }
+        .test-result.passed { border-left-color: #059669; }
+        .test-result.failed { border-left-color: #dc2626; }
+        .test-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+        .test-name { font-weight: 600; color: #1f2937; font-size: 1.1rem; }
+        .test-status { padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        .test-status.passed { background: #d1fae5; color: #059669; }
+        .test-status.failed { background: #fee2e2; color: #dc2626; }
+        .test-description { color: #6b7280; margin-bottom: 0.75rem; font-size: 0.95rem; }
+        .test-files { background: white; padding: 0.75rem; border-radius: 8px; margin-bottom: 0.5rem; }
+        .test-files h4 { font-size: 0.85rem; color: #6b7280; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .file-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .file-tag { background: #e0e7ff; color: #4338ca; padding: 0.25rem 0.75rem; border-radius: 4px; 
+                     font-size: 0.85rem; font-family: monospace; }
+        .file-tag.covered { background: #d1fae5; color: #059669; }
+        .coverage-section { margin-top: 2rem; }
+        .coverage-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .coverage-table th, .coverage-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        .coverage-table th { background: #f9fafb; font-weight: 600; color: #374151; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .coverage-status { display: inline-block; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+        .coverage-status.covered { background: #d1fae5; color: #059669; }
+        .footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb; text-align: center; color: #9ca3af; font-size: 0.9rem; }
+        .details { background: white; padding: 0.75rem; border-radius: 8px; margin-top: 0.5rem; font-size: 0.85rem; }
+        .details h4 { color: #6b7280; margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .details pre { background: #f3f4f6; padding: 0.75rem; border-radius: 6px; overflow-x: auto; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 PharmaCalc 集成测试报告</h1>
+        <p class="subtitle">测试执行时间: 2026/5/2 20:17:10</p>
+
+        <div class="stats">
+            <div class="stat-card total">
+                <div class="stat-value">8</div>
+                <div class="stat-label">总测试用例</div>
+            </div>
+            <div class="stat-card passed">
+                <div class="stat-value">8</div>
+                <div class="stat-label">通过用例</div>
+            </div>
+            <div class="stat-card failed">
+                <div class="stat-value">0</div>
+                <div class="stat-label">失败用例</div>
+            </div>
+            <div class="stat-card rate">
+                <div class="stat-value">100.0%</div>
+                <div class="stat-label">通过率</div>
+            </div>
+        </div>
+
+        <h2>✅ 测试结果详情</h2>
+        
+        <div class="test-result passed">
+            <div class="test-header">
+                <div class="test-name">基本UI渲染测试</div>
+                <div class="test-status passed">PASSED</div>
+            </div>
+            <p class="test-description">验证应用页面、标题和所有组件是否正常加载</p>
+            <div class="test-files">
+                <h4>📁 覆盖的代码文件</h4>
+                <div class="file-list">
+                    <span class="file-tag covered">src/App.svelte</span><span class="file-tag covered">index.html</span>
+                </div>
+            </div>
+            
+            <div class="details">
+                <h4>📝 测试细节</h4>
+                <pre>{
+  "uiComponents": [
+    "header",
+    "drug-selector",
+    "warning-system",
+    "heatmap"
+  ]
+}</pre>
+            </div>
+            
+        </div>
+        
+        <div class="test-result passed">
+            <div class="test-header">
+                <div class="test-name">单个药物选择测试</div>
+                <div class="test-status passed">PASSED</div>
+            </div>
+            <p class="test-description">验证从可用药物列表中选择一个药物的功能</p>
+            <div class="test-files">
+                <h4>📁 覆盖的代码文件</h4>
+                <div class="file-list">
+                    <span class="file-tag covered">src/components/DrugSelector.svelte</span><span class="file-tag covered">src/data/sampleData.js</span>
+                </div>
+            </div>
+            
+            <div class="details">
+                <h4>📝 测试细节</h4>
+                <pre>{
+  "drugTested": "阿司匹林",
+  "action": "select"
+}</pre>
+            </div>
+            
+        </div>
+        
+        <div class="test-result passed">
+            <div class="test-header">
+                <div class="test-name">多药物选择测试</div>
+                <div class="test-status passed">PASSED</div>
+            </div>
+            <p class="test-description">验证可以连续选择多个不同药物</p>
+            <div class="test-files">
+                <h4>📁 覆盖的代码文件</h4>
+                <div class="file-list">
+                    <span class="file-tag covered">src/components/DrugSelector.svelte</span><span class="file-tag covered">src/stores/drugStore.js</span>
+                </div>
+            </div>
+            
+            <div class="details">
+                <h4>📝 测试细节</h4>
+                <pre>{
+  "drugsTested": [
+    "阿司匹林",
+    "华法林",
+    "布洛芬"
+  ],
+  "action": "multi-select"
+}</pre>
+            </div>
+            
+        </div>
+        
+        <div class="test-result passed">
+            <div class="test-header">
+                <div class="test-name">药物移除功能测试</div>
+                <div class="test-status passed">PASSED</div>
+            </div>
+            <p class="test-description">验证可以从已选列表中正确移除药物</p>
+            <div class="test-files">
+                <h4>📁 覆盖的代码文件</h4>
+                <div class="file-list">
+                    <span class="file-tag covered">src/components/DrugSelector.svelte</span>
+                </div>
+            </div>
+            
+            <div class="details">
+                <h4>📝 测试细节</h4>
+                <pre>{
+  "drugTested": "华法林",
+  "action": "remove"
+}</pre>
+            </div>
+            
+        </div>
+        
+        <div class="test-result passed">
+            <div class="test-header">
+                <div class="test-name">禁忌症预警系统测试</div>
+                <div class="test-status passed">PASSED</div>
+            </div>
+            <p class="test-description">验证选择有相互作用的药物时显示正确的预警信息</p>
+            <div class="test-files">
+                <h4>📁 覆盖的代码文件</h4>
+                <div class="file-list">
+                    <span class="file-tag covered">src/components/WarningSystem.svelte</span><span class="file-tag covered">src/data/sampleData.js</span>
+                </div>
+            </div>
+            
+            <div class="details">
+                <h4>📝 测试细节</h4>
+                <pre>{
+  "interactions": [
+    {
+      "drugs": [
+        "阿司匹林",
+        "华法林"
+      ],
+      "severity": "high"
+    },
+    {
+      "drugs": [
+        "华法林",
+        "氯吡格雷"
+      ],
+      "severity": "critical"
+    }
+  ]
+}</pre>
+            </div>
+            
+        </div>
+        
+        <div class="test-result passed">
+            <div class="test-header">
+                <div class="test-name">热力图渲染测试</div>
+                <div class="test-status passed">PASSED</div>
+            </div>
+            <p class="test-description">验证Canvas热力图在选择多药物时正确渲染</p>
+            <div class="test-files">
+                <h4>📁 覆盖的代码文件</h4>
+                <div class="file-list">
+                    <span class="file-tag covered">src/components/Heatmap.svelte</span><span class="file-tag covered">src/utils/wasmModel.js</span>
+                </div>
+            </div>
+            
+            <div class="details">
+                <h4>📝 测试细节</h4>
+                <pre>{
+  "canvasRendered": true,
+  "legendItems": [
+    "低",
+    "中",
+    "高",
+    "严重"
+  ]
+}</pre>
+            </div>
+            
+        </div>
+        
+        <div class="test-result passed">
+            <div class="test-header">
+                <div class="test-name">搜索功能测试</div>
+                <div class="test-status passed">PASSED</div>
+            </div>
+            <p class="test-description">验证搜索功能可以正确过滤药物列表</p>
+            <div class="test-files">
+                <h4>📁 覆盖的代码文件</h4>
+                <div class="file-list">
+                    <span class="file-tag covered">src/components/DrugSelector.svelte</span>
+                </div>
+            </div>
+            
+            <div class="details">
+                <h4>📝 测试细节</h4>
+                <pre>{
+  "searchTerms": [
+    "阿司",
+    "解热",
+    "",
+    "不存在的药"
+  ]
+}</pre>
+            </div>
+            
+        </div>
+        
+        <div class="test-result passed">
+            <div class="test-header">
+                <div class="test-name">数据集成测试</div>
+                <div class="test-status passed">PASSED</div>
+            </div>
+            <p class="test-description">验证数据在所有组件间正确传递和同步</p>
+            <div class="test-files">
+                <h4>📁 覆盖的代码文件</h4>
+                <div class="file-list">
+                    <span class="file-tag covered">src/App.svelte</span><span class="file-tag covered">src/components/DrugSelector.svelte</span><span class="file-tag covered">src/components/WarningSystem.svelte</span><span class="file-tag covered">src/components/Heatmap.svelte</span><span class="file-tag covered">src/utils/database.js</span><span class="file-tag covered">src/utils/wasmModel.js</span>
+                </div>
+            </div>
+            
+            <div class="details">
+                <h4>📝 测试细节</h4>
+                <pre>{
+  "dataFlow": "DrugSelector -> App -> WarningSystem/Heatmap",
+  "bidirectionalBinding": true
+}</pre>
+            </div>
+            
+        </div>
+        
+
+        <div class="coverage-section">
+            <h2>📈 代码覆盖分析</h2>
+            <table class="coverage-table">
+                <thead>
+                    <tr>
+                        <th>文件路径</th>
+                        <th>覆盖状态</th>
+                        <th>覆盖的测试数量</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td><code>src/App.svelte</code></td>
+                        <td><span class="coverage-status covered">已覆盖</span></td>
+                        <td>2</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><code>index.html</code></td>
+                        <td><span class="coverage-status covered">已覆盖</span></td>
+                        <td>1</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><code>src/components/DrugSelector.svelte</code></td>
+                        <td><span class="coverage-status covered">已覆盖</span></td>
+                        <td>5</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><code>src/data/sampleData.js</code></td>
+                        <td><span class="coverage-status covered">已覆盖</span></td>
+                        <td>2</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><code>src/stores/drugStore.js</code></td>
+                        <td><span class="coverage-status covered">已覆盖</span></td>
+                        <td>1</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><code>src/components/WarningSystem.svelte</code></td>
+                        <td><span class="coverage-status covered">已覆盖</span></td>
+                        <td>2</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><code>src/components/Heatmap.svelte</code></td>
+                        <td><span class="coverage-status covered">已覆盖</span></td>
+                        <td>2</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><code>src/utils/wasmModel.js</code></td>
+                        <td><span class="coverage-status covered">已覆盖</span></td>
+                        <td>2</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><code>src/utils/database.js</code></td>
+                        <td><span class="coverage-status covered">已覆盖</span></td>
+                        <td>1</td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>🛡️ PharmaCalc 集成测试套件 - 多药联用风险预测系统</p>
+            <p>本报告生成时间: 2026/5/2 20:17:10</p>
+        </div>
+    </div>
+</body>
+</html>
