@@ -5,16 +5,6 @@
   import { drugStore } from './stores/drugStore.js';
 
   let selectedDrugs = [];
-
-  function handleDrugSelect(drug) {
-    if (!selectedDrugs.find(d => d.id === drug.id)) {
-      selectedDrugs = [...selectedDrugs, drug];
-    }
-  }
-
-  function handleDrugRemove(drugId) {
-    selectedDrugs = selectedDrugs.filter(d => d.id !== drugId);
-  }
 </script>
 
 <div class="app-container">
@@ -25,7 +15,7 @@
 
   <div class="main-content">
     <aside class="sidebar">
-      <DrugSelector {selectedDrugs} on:select={handleDrugSelect} on:remove={handleDrugRemove} />
+      <DrugSelector bind:selectedDrugs />
     </aside>
 
     <main class="content-area">

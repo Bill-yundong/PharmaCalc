@@ -1,25 +1,25 @@
 <script>
-  import { createEventDispatcher } from 'svelte';
   import { sampleDrugs } from '../data/sampleData.js';
 
   export let selectedDrugs = [];
 
-  const dispatch = createEventDispatcher();
   let searchTerm = '';
 
   $: filteredDrugs = sampleDrugs.filter(drug =>
-    !selectedDrugs.find(d => d.id === drug.id) &&
+    !selectedDrugs.some(d => d.id === drug.id) &&
     (drug.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
      drug.category.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
   function selectDrug(drug) {
-    dispatch('select', drug);
+    if (!selectedDrugs.some(d => d.id === drug.id)) {
+      selectedDrugs = [...selectedDrugs, drug];
+    }
     searchTerm = '';
   }
 
   function removeDrug(drugId) {
-    dispatch('remove', drugId);
+    selectedDrugs = selectedDrugs.filter(d => d.id !== drugId);
   }
 </script>
 
@@ -35,7 +35,7 @@
         {#each selectedDrugs as drug (drug.id)}
           <div class="selected-drug">
             <span class="drug-name">{drug.name}</span>
-            <button class="remove-btn" on:click={() => removeDrug(drug.id)}>×</button>
+            <button class="remove-btn" on:click|preventDefault={() => removeDrug(drug.id)}>×</button>
           </div>
         {/each}
       </div>
@@ -55,7 +55,7 @@
     <div class="section-title">可用药物</div>
     <div class="drug-list">
       {#each filteredDrugs as drug (drug.id)}
-        <div class="drug-item" on:click={() => selectDrug(drug)}>
+        <div class="drug-item" on:click|preventDefault={() => selectDrug(drug)}>
           <div class="drug-info">
             <div class="drug-name">{drug.name}</div>
             <div class="drug-category">{drug.category}</div>
